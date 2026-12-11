@@ -128,14 +128,14 @@ header.site-header.is-scrolled {
 
 .site-nav a.nav-auth-btn.signup,
 .site-nav button.nav-auth-btn.signup {
-  background: #f07c1a;
-  color: #1b1206;
+  background: var(--navy);
+  color: #fff;
 }
 
 .site-nav a.nav-auth-btn.signup:hover,
 .site-nav button.nav-auth-btn.signup:hover {
-  background: #e56f0d;
-  color: #1b1206;
+  background: #203e70;
+  color: #fff;
 }
 
 .site-nav a.nav-auth-btn.signup.on,

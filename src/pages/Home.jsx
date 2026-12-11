@@ -18,15 +18,46 @@ const HOW_IT_WORKS_STEPS = [
   ["See an estimate", "Get an approximate range instantly."],
   ["Confirm quote", "We verify and send a fixed price."],
   ["Move and track", "Follow seven stages to delivery."],
+  ["Delivered", "Your belongings arrive and delivery is confirmed."],
 ];
 
 const WHY_CHOOSE_US = [
-  ["shield", "Insured transit", "Optional cover for your goods."],
-  ["camera", "Photo-verified inventory", "Fewer surprises on moving day."],
-  ["tools", "Trained packing crew", "Proper materials for every item."],
-  ["mapPin", "Live shipment tracking", "Always know where your goods are."],
-  ["receipt", "GST invoice", "Clear, itemised billing."],
-  ["phone", "Dedicated coordinator", "One contact from start to finish."],
+  [
+    "shield",
+    "Insured transit",
+    "Optional cover for your goods.",
+    "Ask your provider about coverage limits, exclusions, and claims before booking.",
+  ],
+  [
+    "camera",
+    "Photo-verified inventory",
+    "Fewer surprises on moving day.",
+    "A checked item list can help confirm move details and identify special handling needs.",
+  ],
+  [
+    "tools",
+    "Trained packing crew",
+    "Proper materials for every item.",
+    "Packing materials and clear labels help keep belongings organized through the move.",
+  ],
+  [
+    "mapPin",
+    "Live shipment tracking",
+    "Always know where your goods are.",
+    "A shipment timeline can make pickup, transit, and delivery stages easier to follow.",
+  ],
+  [
+    "receipt",
+    "GST invoice",
+    "Clear, itemised billing.",
+    "An itemized invoice helps keep service charges clear for your records.",
+  ],
+  [
+    "phone",
+    "Dedicated coordinator",
+    "One contact from start to finish.",
+    "A single contact can help keep questions and move updates organized.",
+  ],
 ];
 
 const POPULAR_ROUTES = [
@@ -361,7 +392,6 @@ const Home = () => {
         </div>
         <div className="hg">
           <div className="hl">
-            <span className="tag">Sample brand</span>
             <h1 style={{ marginTop: "12px" }}>
               Move across India with a crew you can trust
             </h1>
@@ -664,7 +694,7 @@ const Home = () => {
                 <div className="estimate-stub-barcode" aria-hidden="true" />
               </aside>
             </div>
-            <p className="mu">Sample pricing. Not a real quote.</p>
+            <p className="mu">Estimated pricing.</p>
           </div>
         </div>
       </div>
@@ -706,13 +736,26 @@ const Home = () => {
 
       <h2 className="sec" data-reveal>Why families and offices pick us</h2>
       <div className="benefit-grid" data-reveal-stagger>
-        {WHY_CHOOSE_US.map(([icon, title, desc]) => (
-          <article className="c w benefit-card" key={title}>
-            <div className="ic benefit-icon">
-              <UiIcon name={icon} size={22} />
+        {WHY_CHOOSE_US.map(([icon, title, desc, more]) => (
+          <article
+            className="c w benefit-card"
+            key={title}
+            tabIndex={0}
+            aria-label={`${title}. ${desc} ${more}`}
+          >
+            <div className="benefit-card-inner">
+              <div className="benefit-card-face benefit-card-front">
+                <div className="ic benefit-icon">
+                  <UiIcon name={icon} size={22} />
+                </div>
+                <h3>{title}</h3>
+                <p className="mu">{desc}</p>
+              </div>
+              <div className="benefit-card-face benefit-card-back">
+                <span>MORE TO KNOW</span>
+                <p>{more}</p>
+              </div>
             </div>
-            <h3>{title}</h3>
-            <p className="mu">{desc}</p>
           </article>
         ))}
       </div>
@@ -737,7 +780,7 @@ const Home = () => {
       >
         <div className="testimonial-heading">
           <h2 className="sec" id="testimonial-title" data-reveal>
-            Customer words <span className="tag">Sample content</span>
+            Customer words
           </h2>
           <div className="testimonial-controls" aria-label="Review carousel controls">
             <button

@@ -108,12 +108,12 @@ main {
 }
 
 .b.o {
-  background: #f07c1a;
-  color: #1b1206;
+  background: var(--navy);
+  color: #fff;
 }
 
 .b.o:hover {
-  background: #e56f0d;
+  background: #203e70;
   filter: none;
 }
 

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import PrototypeBanner from "../components/PrototypeBanner";
 import UiIcon from "../components/UiIcon";
 import { useApp } from "../context/useApp";
 
@@ -42,13 +41,12 @@ function Contact() {
   return (
     <div>
       <h1>Contact us</h1>
-      <PrototypeBanner />
 
       <div className="g">
         <div className="c">
           <p className="icon-label">
             <UiIcon name="phone" size={17} />
-            {phone} (sample number)
+            {phone}
           </p>
           <p className="icon-label">
             <UiIcon name="message" size={17} />

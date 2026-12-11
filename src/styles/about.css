@@ -329,9 +329,9 @@
   line-height: 1.6;
 }
 
-.about-step:hover,
-.about-principle-card:hover {
-  transform: translateY(-4px);
+.about-page .about-step.c:hover,
+.about-page .about-principle-card.c:hover {
+  transform: translateY(-4px) scale(1.02);
   border-color: #f07c1a66;
   box-shadow: 0 12px 26px #13294b14;
 }

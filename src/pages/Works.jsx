@@ -13,6 +13,7 @@ const STEPS = [
   ],
   ["Confirm booking", "Approve the quote and pick your date."],
   ["Pack, move, track", "Follow seven stages with your tracking ID."],
+  ["Delivered", "Your shipment arrives and delivery is confirmed."],
 ];
 
 const Works = () => {

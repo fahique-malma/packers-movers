@@ -91,7 +91,7 @@ function Footer() {
               <h2>Contact</h2>
               <a href={`tel:${telDigits}`}>
                 <Phone size={15} aria-hidden="true" />
-                <span>{phone} <small>(sample number)</small></span>
+                <span>{phone}</span>
               </a>
               <a
                 href={`https://wa.me/${whatsappDigits}`}

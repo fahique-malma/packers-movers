@@ -59,8 +59,8 @@
   transition: transform 180ms ease;
 }
 
-.service-card:hover {
-  transform: translateY(-4px);
+.services-page .service-card.c:hover {
+  transform: translateY(-4px) scale(1.02);
   border-color: #f07c1a66;
   background: #fff;
   box-shadow: 0 14px 30px #13294b16;
