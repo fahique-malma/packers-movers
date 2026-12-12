@@ -6,7 +6,10 @@ const STEPS = [
     "Send your details",
     "Fill the short quote form with your move and items.",
   ],
-  ["Get an estimate", "See an approximate range straight away."],
+  [
+    "Receive a tailored quotation",
+    "Our team reviews your move details and follows up about the services you need.",
+  ],
   [
     "Receive a final quotation",
     "Our team checks your photos and sends a fixed quote.",

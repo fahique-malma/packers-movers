@@ -231,6 +231,29 @@
   margin-top: 0;
 }
 
+.admin-staff-estimate {
+  margin: 14px 0;
+  border-color: #f07c1a55;
+  background: #fffaf5;
+}
+
+.admin-staff-estimate .tag {
+  margin-bottom: 10px;
+}
+
+.admin-staff-estimate h3 {
+  margin-bottom: 6px;
+}
+
+.admin-staff-estimate p {
+  margin: 0 0 10px;
+}
+
+.admin-staff-estimate > strong {
+  color: var(--navy);
+  font-size: 21px;
+}
+
 .admin-welcome {
   display: flex;
   align-items: center;

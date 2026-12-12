@@ -1,6 +1,7 @@
 import React from "react";
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   Building2,
   CalendarDays,
@@ -31,6 +32,7 @@ import {
 
 const ICONS = {
   alert: AlertTriangle,
+  arrowLeft: ArrowLeft,
   arrowRight: ArrowRight,
   building: Building2,
   calendar: CalendarDays,

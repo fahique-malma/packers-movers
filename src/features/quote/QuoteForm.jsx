@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import UiIcon from "../../components/UiIcon";
 import { useApp } from "../../context/useApp";
-import { STEP_NAMES, calculateEstimate, formatINR } from "../../data/mockData";
+import { STEP_NAMES } from "../../data/mockData";
 import MovingDetails from "./MovingDetails";
 import Inventory from "./Inventory";
 import PackingOptions from "./PackingOptions";
@@ -15,7 +15,6 @@ const QuoteForm = () => {
     openAuthModal,
     quote,
     setActiveTrackId,
-    rates,
     setQuoteField,
     handleQuoteFiles,
     nextQuoteStep,
@@ -24,18 +23,6 @@ const QuoteForm = () => {
     submitEnquiry,
     resetQuote,
   } = useApp();
-
-  const estimate = calculateEstimate({
-    houseType: quote.type,
-    fromCity: quote.from,
-    toCity: quote.to,
-    packing: quote.pack,
-    inv: quote.inv,
-    ex: quote.ex,
-    lift: quote.lift,
-    floor: quote.floor,
-    rates,
-  });
 
   if (quote.sent) {
     return (
@@ -46,14 +33,6 @@ const QuoteForm = () => {
           Thanks, {quote.name}. In a live system our team would now check your
           inventory and photos, then send a final quotation.
         </p>
-        <div className="bd">
-          <div>
-            <span>Approximate estimate</span>
-            <b>
-              {formatINR(estimate.lo)} – {formatINR(estimate.hi)}
-            </b>
-          </div>
-        </div>
         <p className="mu">
           Prototype: this enquiry is saved locally and appears in the admin
           enquiries list. It syncs across tabs on this site, but is not sent to
@@ -97,6 +76,10 @@ const QuoteForm = () => {
     .filter(([, qty]) => qty > 0)
     .map(([name, qty]) => `${name} ×${qty}`)
     .join(", ");
+  const selectedItemCount = Object.values(quote.inv || {}).reduce(
+    (total, quantity) => total + quantity,
+    0,
+  );
   const addonsSummary =
     [
       quote.ex?.ins ? "Transit insurance" : "",
@@ -242,7 +225,7 @@ const QuoteForm = () => {
                   <b>{quote.type}</b>
                 </div>
                 <div>
-                  <span>Items ({estimate.invCount})</span>
+                  <span>Items ({selectedItemCount})</span>
                   <b>{selectedItemsSummary || "—"}</b>
                 </div>
                 <div>
@@ -271,16 +254,10 @@ const QuoteForm = () => {
                       : "None"}
                   </b>
                 </div>
-                <div>
-                  <span>Approx. estimate</span>
-                  <b>
-                    {formatINR(estimate.lo)} – {formatINR(estimate.hi)}
-                  </b>
-                </div>
               </div>
               <p className="mu">
-                The estimate is indicative and uses sample pricing. Our team
-                confirms the final quotation.
+                Our team will review these details and confirm the services
+                needed for your move.
               </p>
             </div>
           )}
@@ -304,7 +281,7 @@ const QuoteForm = () => {
               </button>
             ) : (
               <button type="button" className="b o" onClick={submitEnquiry}>
-                Submit enquiry (demo)
+                Submit enquiry
               </button>
             )}
           </div>
@@ -313,12 +290,6 @@ const QuoteForm = () => {
         <QuoteSummary />
       </div>
 
-      <div className="mbar">
-        <span>Approx. estimate</span>
-        <b id="mr">
-          {formatINR(estimate.lo)} – {formatINR(estimate.hi)}
-        </b>
-      </div>
     </>
   );
 };

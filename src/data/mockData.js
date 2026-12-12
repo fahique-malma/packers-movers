@@ -1,5 +1,5 @@
 export const BRAND = "SwiftMove";
-export const PHONE = "+91 00000 00000";
+export const PHONE = "+91 95863 21047";
 export const DEMO_OTP = "123456";
 
 export const ADMIN_ACCOUNT = {
@@ -134,7 +134,7 @@ export const SERVICES = {
       "Dedicated vehicle for your consignment",
       "Pickup and delivery scheduling",
       "Inventory and load planning",
-      "Sample pricing only",
+      "Pricing confirmed after reviewing your route and load requirements",
     ],
   },
   packingMoving: {

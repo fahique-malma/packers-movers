@@ -5,8 +5,8 @@ import "../styles/common-questions.css";
 
 const QUESTIONS = [
   [
-    "How much does a move cost?",
-    "The estimate depends on your move details and inventory. Prices shown in this prototype are sample estimates, not a final quote or real market rates.",
+    "How do I receive a quotation?",
+    "Share your route, moving date, and inventory in the quote form. Our team reviews your requirements and follows up about the services for your move.",
   ],
   [
     "How early should I book?",
@@ -43,7 +43,7 @@ function CommonQuestions() {
             Good moves start with good answers.
           </h2>
           <p>
-            Find helpful information about pricing, timing, and moving
+            Find helpful information about planning, timing, and moving
             services.
           </p>
           <Link to="/quote" className="b o common-questions-cta">

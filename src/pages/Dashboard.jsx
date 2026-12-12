@@ -2,7 +2,7 @@ import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import UiIcon from "../components/UiIcon";
 import { useApp } from "../context/useApp";
-import { ADMIN_ACCOUNT, SHIPMENT_STAGES, formatINR } from "../data/mockData";
+import { ADMIN_ACCOUNT, SHIPMENT_STAGES } from "../data/mockData";
 
 const SAMPLE_DOC_MSG = "No downloadable file is attached to this record.";
 
@@ -17,7 +17,6 @@ const Dashboard = () => {
     shipments,
     setActiveTrackId,
     logoutCustomer,
-    acceptQuotation,
     showToast,
   } = useApp();
 
@@ -277,11 +276,14 @@ const Dashboard = () => {
             customerQuotes.map((e) => (
               <div className="it" key={e.quote.id}>
                 <span>
-                  {e.quote.id} · {formatINR(e.quote.total)}
+                  {e.quote.id} · {e.route}
                   <br />
                   <span className="mu">
-                    {e.quote.approved ? "Approved" : "Awaiting approval"} ·{" "}
-                    {e.quote.saved}
+                    {e.quote.approved
+                      ? "Booking approved"
+                      : e.quote.accepted
+                      ? "Awaiting booking confirmation"
+                      : "Quotation ready"}
                   </span>
                 </span>
                 <button
@@ -322,88 +324,38 @@ const Dashboard = () => {
         </div>
 
         <div className="c w" style={{ gridColumn: "1/-1" }}>
-          <h3>My charges</h3>
+          <h3>Quotation progress</h3>
           {customerEnquiries.length ? (
             customerEnquiries.map((e) => {
-              if (!e.quote) {
-                return (
-                  <p className="mu" key={e.id}>
-                    {e.id} · {e.route}: quotation pending. Our team sets the
-                    final charges after checking your details.
-                  </p>
-                );
-              }
-              const q = e.quote;
+              const status = !e.quote
+                ? "Under review"
+                : e.quote.approved
+                ? "Booking approved"
+                : e.quote.accepted
+                ? "Awaiting booking confirmation"
+                : "Quotation ready";
+
               return (
-                <div key={e.id}>
-                  <h3 style={{ fontSize: "16px", marginTop: "14px" }}>
-                    {q.id} · {e.route}{" "}
-                    <span
-                      className={`tag st-${q.approved ? "Booked" : "Quoted"}`}
-                    >
-                      {q.approved
-                        ? "Approved"
-                        : q.accepted
-                        ? "Accepted by you"
-                        : "Awaiting your acceptance"}
-                    </span>
-                  </h3>
-                  <div className="tw">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>Item</th>
-                          <th>Amount</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {q.lines.map((line) => (
-                          <tr key={line.d}>
-                            <td data-label="Item">{line.d}</td>
-                            <td data-label="Amount">{formatINR(line.a)}</td>
-                          </tr>
-                        ))}
-                        <tr>
-                          <td data-label="Item">
-                            <b>Total (before tax)</b>
-                          </td>
-                          <td data-label="Amount">
-                            <b>{formatINR(q.total)}</b>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  {q.approved ? (
-                    <p>
-                      <b>Booking {e.bookingId || ""} confirmed.</b>
-                    </p>
-                  ) : q.accepted ? (
-                    <p className="mu">
-                      You accepted this quotation on {q.accepted}. Waiting for
-                      our team to confirm your booking.
-                    </p>
-                  ) : (
-                    <button
-                      type="button"
-                      className="b o"
-                      onClick={() => acceptQuotation(e.id)}
-                    >
-                      Accept quotation and request booking
-                    </button>
-                  )}
+                <div className="it" key={e.id}>
+                  <span>
+                    <b>{e.id}</b> · {e.route}
+                    <br />
+                    <span className="mu">{status}</span>
+                  </span>
+                  <Link className="b l s" to="/contact">
+                    Contact team
+                  </Link>
                 </div>
               );
             })
           ) : (
             <p className="mu">
-              No charges yet. Charges appear after you send an enquiry and we
-              prepare a quotation.
+              No quotation updates yet. Submit a move request and our team will
+              follow up about the next steps.
             </p>
           )}
           <div className="note">
-            Sample amounts, before tax, subject to admin verification. Online
-            payments are not available.
+            Your team will share quotation details with you directly.
           </div>
         </div>
 

@@ -104,7 +104,9 @@ function normalizeAdminSettings(settings) {
         ? settings.brand
         : BRAND,
     phone:
-      typeof settings.phone === "string" && settings.phone.trim()
+      typeof settings.phone === "string" &&
+      settings.phone.trim() &&
+      settings.phone.trim() !== "+91 00000 00000"
         ? settings.phone
         : PHONE,
     rates,
@@ -671,9 +673,7 @@ export function AppProvider({ children }) {
     }
     openConfirm({
       title: "Accept this quotation?",
-      body: `You are telling our team you want to book with quotation ${enq.quote.id} (${formatINR(
-        enq.quote.total
-      )}, before tax). Our team will then confirm your booking.`,
+      body: `You are telling our team you want to book with quotation ${enq.quote.id}. Our team will then confirm your booking.`,
       okLabel: "Accept quotation",
       onConfirm: () => {
         const acceptedAt = formatNow();

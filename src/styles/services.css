@@ -98,6 +98,76 @@
   margin-top: -6px;
 }
 
+.service-detail-page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.service-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.service-detail-heading {
+  max-width: 650px;
+  margin-bottom: 24px;
+}
+
+.service-detail-heading .tag {
+  margin-bottom: 10px;
+}
+
+.service-detail-heading h1 {
+  margin-bottom: 10px;
+}
+
+.service-detail-heading p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.service-detail-card {
+  padding: clamp(22px, 4vw, 34px);
+}
+
+.service-detail-icon {
+  margin-bottom: 16px;
+}
+
+.service-detail-card h2 {
+  font-size: clamp(20px, 3vw, 25px);
+}
+
+.service-detail-features {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-detail-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--tx);
+  line-height: 1.55;
+}
+
+.service-detail-features svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--or);
+}
+
+.service-detail-card > .mu {
+  max-width: 600px;
+  margin: 22px 0 14px;
+}
+
 @media (max-width: 820px) {
   .service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

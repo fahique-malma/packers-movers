@@ -331,9 +331,20 @@
 
 .about-page .about-step.c:hover,
 .about-page .about-principle-card.c:hover {
-  transform: translateY(-4px) scale(1.02);
   border-color: #f07c1a66;
   box-shadow: 0 12px 26px #13294b14;
+}
+
+.about-page .about-step:nth-child(1):hover {
+  transform: translateY(-7px);
+}
+
+.about-page .about-step:nth-child(2):hover {
+  transform: translateY(-4px) rotate(1deg);
+}
+
+.about-page .about-step:nth-child(3):hover {
+  transform: translateX(5px) scale(1.015);
 }
 
 .about-step:hover .about-step-number {
@@ -370,6 +381,22 @@
   transform: translateY(-2px);
   background: var(--or);
   color: #1b1206;
+}
+
+.about-principle-card:nth-child(1):hover {
+  transform: translateY(-6px);
+}
+
+.about-principle-card:nth-child(2):hover {
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+.about-principle-card:nth-child(3):hover {
+  transform: translateX(4px) scale(1.02);
+}
+
+.about-principle-card:nth-child(4):hover {
+  transform: translateY(-3px) scale(1.03);
 }
 
 @keyframes about-visual-enter {
@@ -442,6 +469,11 @@
 @media (prefers-reduced-motion: reduce) {
   .about-visual {
     animation: none;
+  }
+
+  .about-step:hover,
+  .about-principle-card:hover {
+    transform: none;
   }
 
   .about-step,

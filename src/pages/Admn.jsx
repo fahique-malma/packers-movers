@@ -6,6 +6,7 @@ import {
   ADMIN_ACCOUNT,
   ADMIN_TABS,
   SHIPMENT_STAGES,
+  calculateEstimate,
   formatINR,
   isQuoteSavedMatch,
 } from "../data/mockData";
@@ -539,6 +540,17 @@ const Admn = ({ section = "dashboard" }) => {
           (sum, l) => sum + (Number(l.a) || 0),
           0
         );
+        const staffEstimate = calculateEstimate({
+          houseType: selectedEnquiry.type,
+          fromCity: selectedEnquiry.from,
+          toCity: selectedEnquiry.to,
+          packing: selectedEnquiry.pack,
+          inv: selectedEnquiry.inv,
+          ex: selectedEnquiry.ex,
+          lift: selectedEnquiry.lift,
+          floor: selectedEnquiry.floor,
+          rates,
+        });
         const isLocked = !!selectedEnquiry.bookingId;
         const quotationSaved = isQuoteSavedMatch(selectedEnquiry);
         const statusText =
@@ -574,6 +586,18 @@ const Admn = ({ section = "dashboard" }) => {
             </select>
 
             <EnquiryDetailsCard enquiry={selectedEnquiry} />
+
+            <div className="c w admin-staff-estimate">
+              <span className="tag">Internal · staff only</span>
+              <h3>Planning estimate</h3>
+              <p className="mu">
+                Use this indicative range for internal planning. Set the
+                customer quotation below after reviewing the enquiry.
+              </p>
+              <strong>
+                {formatINR(staffEstimate.lo)} – {formatINR(staffEstimate.hi)}
+              </strong>
+            </div>
 
             <div className="c w">
               <h3>Quotation</h3>
@@ -1045,7 +1069,7 @@ const Admn = ({ section = "dashboard" }) => {
             </div>
 
             <h3 style={{ marginTop: "16px" }}>
-              Sample base rates by house type (₹)
+              Staff planning rates by house type (₹)
             </h3>
             <div className="r2">
               {Object.entries(rates).map(([houseType]) => (
@@ -1071,7 +1095,7 @@ const Admn = ({ section = "dashboard" }) => {
               ))}
             </div>
             <p className="mu">
-              Changes apply to customer estimates after you save the settings.
+              These rates are used for internal planning estimates only.
             </p>
             {settingsError && (
               <div className="er" role="alert">

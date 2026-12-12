@@ -35,12 +35,12 @@ const PRINCIPLES = [
   [
     "mapPin",
     "Visible progress",
-    "A sample tracking timeline makes each stage easy to follow.",
+    "Follow the key milestones from pickup through delivery in a clear shipment timeline.",
   ],
   [
     "message",
     "Helpful contact options",
-    "Phone and WhatsApp links are included as sample contact details.",
+    "Reach the team by phone or WhatsApp when you need help planning your move.",
   ],
 ];
 
@@ -103,13 +103,12 @@ function About() {
           <h1 id="about-title">Every move starts with a plan.</h1>
           <p>
             Moving home, relocating an office, or arranging vehicle transport
-            each comes with its own details. {brand} brings service information,
-            a sample estimate, and planning steps together in one place.
+            each comes with its own details. {brand} brings service information
+            and practical planning steps together in one place.
           </p>
           <p>
-            This experience is designed to make each stage easier to understand
-            — from sharing your move details to following a sample shipment
-            timeline.
+            Compare moving options, outline your requirements, and follow the
+            key stages of your move — from the first plan to delivery.
           </p>
           <div className="about-mission">
             <UiIcon name="check" size={19} />

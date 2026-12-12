@@ -200,6 +200,13 @@
 
 .how-step-content p {
   margin: 0;
+  line-height: 1.7;
+}
+
+.home-section-intro {
+  max-width: 650px;
+  margin: -4px 0 18px;
+  line-height: 1.7;
 }
 
 .home-hero {
@@ -942,7 +949,7 @@
 
 .benefit-card {
   position: relative;
-  min-height: 190px;
+  min-height: 230px;
   padding: 0;
   border-color: var(--bd);
   perspective: 1000px;
@@ -951,7 +958,7 @@
 
 .benefit-card-inner {
   position: relative;
-  min-height: 190px;
+  min-height: 230px;
   border-radius: inherit;
   transform-style: preserve-3d;
   transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
@@ -1067,6 +1074,12 @@
   margin-bottom: 0.5em;
 }
 
+.testimonial-disclaimer {
+  max-width: 460px;
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
 .testimonial-controls {
   display: flex;
   flex: none;
@@ -1154,6 +1167,11 @@
   fill: currentColor;
 }
 
+.testimonial-card > .tag {
+  align-self: flex-start;
+  margin-bottom: 12px;
+}
+
 .bg span {
   display: inline-flex;
   align-items: center;
@@ -1224,7 +1242,7 @@
   }
 
   .benefit-card-inner {
-    min-height: 190px;
+    min-height: 230px;
   }
 
   .testimonial-heading {

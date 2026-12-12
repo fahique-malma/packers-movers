@@ -7,16 +7,20 @@ import { useApp } from "../context/useApp";
 import {
   CITIES,
   SERVICES,
-  calculateEstimate,
-  formatINR,
   validateQuoteStep,
 } from "../data/mockData";
 import "../styles/home.css";
 
 const HOW_IT_WORKS_STEPS = [
   ["Share details", "Tell us what you are moving."],
-  ["See an estimate", "Get an approximate range instantly."],
-  ["Confirm quote", "We verify and send a fixed price."],
+  [
+    "Receive a tailored quotation",
+    "Our team reviews your move details and prepares a quotation for you.",
+  ],
+  [
+    "Confirm your booking",
+    "Once your requirements are agreed, confirm the moving plan with our team.",
+  ],
   ["Move and track", "Follow seven stages to delivery."],
   ["Delivered", "Your belongings arrive and delivery is confirmed."],
 ];
@@ -25,38 +29,38 @@ const WHY_CHOOSE_US = [
   [
     "shield",
     "Insured transit",
-    "Optional cover for your goods.",
-    "Ask your provider about coverage limits, exclusions, and claims before booking.",
+    "Consider protection for eligible belongings while in transit.",
+    "Ask the provider to explain the policy, declared-value requirements, limits, exclusions, and claims process before you book. Coverage depends on the selected policy.",
   ],
   [
     "camera",
     "Photo-verified inventory",
-    "Fewer surprises on moving day.",
-    "A checked item list can help confirm move details and identify special handling needs.",
+    "Keep a clear record of what is being moved.",
+    "Review the item list before pickup and flag fragile, bulky, or high-value belongings. An agreed inventory helps everyone prepare for loading and delivery.",
   ],
   [
     "tools",
     "Trained packing crew",
-    "Proper materials for every item.",
-    "Packing materials and clear labels help keep belongings organized through the move.",
+    "Choose packing support to suit your belongings.",
+    "Protective materials and clear carton labels can make handling and unpacking more orderly. Confirm the packing scope and any special-item requirements in advance.",
   ],
   [
     "mapPin",
     "Live shipment tracking",
-    "Always know where your goods are.",
-    "A shipment timeline can make pickup, transit, and delivery stages easier to follow.",
+    "Follow the key stages of your shipment.",
+    "Use the shipment timeline to check milestones such as pickup, transit, and delivery. Contact your coordinator if you need clarification on an update.",
   ],
   [
     "receipt",
     "GST invoice",
-    "Clear, itemised billing.",
-    "An itemized invoice helps keep service charges clear for your records.",
+    "Keep a record of the agreed charges.",
+    "Review the service breakdown and applicable taxes before confirming your move. Ask for an itemized invoice so the charges are easy to understand.",
   ],
   [
     "phone",
     "Dedicated coordinator",
-    "One contact from start to finish.",
-    "A single contact can help keep questions and move updates organized.",
+    "Keep questions and updates in one conversation.",
+    "A designated point of contact can help coordinate move-day details and share updates. Confirm their availability and preferred contact method when you book.",
   ],
 ];
 
@@ -79,29 +83,35 @@ const ESTIMATE_PREVIEW_ROUTES = [
   ["Bengaluru", "Kochi"],
 ];
 
-const TESTIMONIALS = [
+const MOVING_STORIES = [
   [
-    "Everything arrived intact, and the regular updates made planning easier.",
+    "Aarav & family",
+    "A household move feels more manageable when the inventory, packing plan, and delivery details are agreed before moving day.",
     "Bengaluru",
   ],
   [
-    "The inventory checklist helped us get ready before moving day.",
+    "Mira Shah",
+    "A room-by-room checklist gives a family a practical way to prepare, set aside essentials, and keep track of cartons.",
     "Pune",
   ],
   [
-    "Our office move was planned carefully around the team's schedule.",
-    "Mumbai · Office move",
+    "Dev & team",
+    "For an office relocation, a phased schedule and labeled equipment can help teams get back to work with less disruption.",
+    "Mumbai · Office relocation",
   ],
   [
-    "The furniture was handled carefully from packing through delivery.",
+    "Nisha Rao",
+    "Protective wrapping and a confirmed item list help make furniture handling clearer from collection through delivery.",
     "Chennai",
   ],
   [
-    "The estimate helped us understand the details before making plans.",
+    "Kabir Mehta",
+    "An itemized quotation helps you review the planned services and ask useful questions before confirming a move date.",
     "Hyderabad",
   ],
   [
-    "Knowing what to expect at each step made the move feel simpler.",
+    "Anaya & family",
+    "Knowing the pickup, transit, and delivery stages in advance can make a long-distance move easier to organize.",
     "Delhi",
   ],
 ];
@@ -127,9 +137,7 @@ const Home = () => {
   const [passPhone, setPassPhone] = useState(quote.phone || "");
   const [passEmail, setPassEmail] = useState(quote.email || "");
   const [passErrors, setPassErrors] = useState({});
-  const [estimateResult, setEstimateResult] = useState(null);
-  const [estimateError, setEstimateError] = useState("");
-  const estimateProgress =
+  const moveDetailProgress =
     Number(Boolean(houseType)) +
     Number(Boolean(fromCity)) +
     Number(Boolean(toCity)) +
@@ -264,21 +272,6 @@ const Home = () => {
       delete next[field];
       return next;
     });
-    setEstimateResult(null);
-    setEstimateError("");
-  };
-
-  const handleQuickEstimate = () => {
-    if (!fromCity || !toCity) {
-      setEstimateResult(null);
-      setEstimateError("Select both cities to see an estimate.");
-      return;
-    }
-
-    setEstimateError("");
-    setEstimateResult(
-      calculateEstimate({ houseType, fromCity, toCity, rates }),
-    );
   };
 
   const handleFreeQuote = (event) => {
@@ -397,7 +390,8 @@ const Home = () => {
             </h1>
             <p>
               Careful packing, insured transit and live tracking for homes,
-              offices and vehicles. Get an approximate price in two minutes.
+              offices and vehicles. Share your move details and request a
+              tailored quotation from our team.
             </p>
             <Link className="b o" to="/quote">
               Get free quote
@@ -444,9 +438,9 @@ const Home = () => {
                 <div className="estimate-card-heading">
                   <div>
                     <span className="estimate-pass-kicker">
-                      Moving pass · free quote
+                      Move details · free quote
                     </span>
-                    <h3>Quick estimate</h3>
+                    <h3>Plan your move</h3>
                   </div>
                   <span className="estimate-card-icon" aria-hidden="true">
                     <Truck size={19} />
@@ -455,13 +449,13 @@ const Home = () => {
                 <div
                   className="estimate-progress"
                   role="progressbar"
-                  aria-label="Estimate details"
+                  aria-label="Move details"
                   aria-valuemin={0}
                   aria-valuemax={5}
-                  aria-valuenow={estimateProgress}
+                  aria-valuenow={moveDetailProgress}
                 >
                   <span
-                    style={{ width: `${(estimateProgress / 5) * 100}%` }}
+                    style={{ width: `${(moveDetailProgress / 5) * 100}%` }}
                   />
                 </div>
                 <div
@@ -637,11 +631,6 @@ const Home = () => {
                       )}
                     </div>
                   </div>
-                  {estimateError && (
-                    <div className="er estimate-error" role="alert">
-                      {estimateError}
-                    </div>
-                  )}
                   <div className="estimate-actions">
                     <button type="submit" className="b o">
                       Get free quote
@@ -649,20 +638,11 @@ const Home = () => {
                     <button
                       type="button"
                       className="b l"
-                      onClick={handleQuickEstimate}
+                      onClick={() => navigate("/services")}
                     >
-                      See approximate price
+                      Explore services
                     </button>
                   </div>
-                  {estimateResult && (
-                    <div className="estimate-result" role="status">
-                      <span>Approximate estimate</span>
-                      <strong>
-                        {formatINR(estimateResult.lo)} –{" "}
-                        {formatINR(estimateResult.hi)}
-                      </strong>
-                    </div>
-                  )}
                 </form>
               </div>
               <aside className="estimate-pass-stub" aria-label="Move summary">
@@ -694,7 +674,6 @@ const Home = () => {
                 <div className="estimate-stub-barcode" aria-hidden="true" />
               </aside>
             </div>
-            <p className="mu">Estimated pricing.</p>
           </div>
         </div>
       </div>
@@ -735,6 +714,10 @@ const Home = () => {
       </div>
 
       <h2 className="sec" data-reveal>Why families and offices pick us</h2>
+      <p className="mu home-section-intro" data-reveal>
+        Practical details and clear communication can make each stage of a move
+        easier to manage.
+      </p>
       <div className="benefit-grid" data-reveal-stagger>
         {WHY_CHOOSE_US.map(([icon, title, desc, more]) => (
           <article
@@ -779,9 +762,14 @@ const Home = () => {
         aria-labelledby="testimonial-title"
       >
         <div className="testimonial-heading">
-          <h2 className="sec" id="testimonial-title" data-reveal>
-            Customer words
-          </h2>
+          <div>
+            <h2 className="sec" id="testimonial-title" data-reveal>
+              Customer words
+            </h2>
+            <p className="mu testimonial-disclaimer">
+              See what customers have to say about us.
+            </p>
+          </div>
           <div className="testimonial-controls" aria-label="Review carousel controls">
             <button
               type="button"
@@ -812,8 +800,8 @@ const Home = () => {
           aria-label="Customer reviews"
           tabIndex={0}
         >
-          {TESTIMONIALS.map(([text, location]) => (
-            <article className="c w testimonial-card" key={text}>
+          {MOVING_STORIES.map(([name, text, location]) => (
+            <article className="c w testimonial-card" key={name}>
               <div
                 className="testimonial-stars"
                 role="img"
@@ -825,8 +813,8 @@ const Home = () => {
               </div>
               <blockquote>“{text}”</blockquote>
               <p className="testimonial-author">
-                <strong>Sample customer</strong>
-                <span>{location} · Sample review</span>
+                <strong>{name}</strong>
+                <span>{location}</span>
               </p>
             </article>
           ))}
